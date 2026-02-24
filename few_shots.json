@@ -1,0 +1,550 @@
+[
+    {
+        "question": "How many customers are in the USA?",
+        "query": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'USA';"
+    },
+    {
+        "question": "Show me customers from United States.",
+        "query": "SELECT * FROM \"Customer\" WHERE \"Country\" = 'USA';"
+    },
+    {
+        "question": "List all albums by the artist 'AC/DC'.",
+        "query": "SELECT \"Title\" FROM \"Album\" JOIN \"Artist\" ON \"Album\".\"ArtistId\" = \"Artist\".\"ArtistId\" WHERE \"Artist\".\"Name\" = 'AC/DC';"
+    },
+    {
+        "question": "What is the total number of tracks in the 'Rock' genre?",
+        "query": "SELECT COUNT(\"TrackId\") FROM \"Track\" JOIN \"Genre\" ON \"Track\".\"GenreId\" = \"Genre\".\"GenreId\" WHERE \"Genre\".\"Name\" = 'Rock';"
+    },
+    {
+        "question": "Who are the top 5 customers by total spending?",
+        "query": "SELECT \"Customer\".\"FirstName\", \"Customer\".\"LastName\", SUM(\"Invoice\".\"Total\") AS \"TotalSpent\" FROM \"Customer\" JOIN \"Invoice\" ON \"Customer\".\"CustomerId\" = \"Invoice\".\"CustomerId\" GROUP BY \"Customer\".\"CustomerId\" ORDER BY \"TotalSpent\" DESC LIMIT 5;"
+    },
+    {
+        "question": "Which employee has the most sales?",
+        "query": "SELECT \"Employee\".\"FirstName\", \"Employee\".\"LastName\", SUM(\"Invoice\".\"Total\") AS \"SalesAmount\" FROM \"Employee\" JOIN \"Customer\" ON \"Employee\".\"EmployeeId\" = \"Customer\".\"SupportRepId\" JOIN \"Invoice\" ON \"Customer\".\"CustomerId\" = \"Invoice\".\"CustomerId\" GROUP BY \"Employee\".\"EmployeeId\" ORDER BY \"SalesAmount\" DESC LIMIT 1;"
+    },
+    {
+        "question": "What is the most popular genre in Brazil?",
+        "query": "SELECT \"Genre\".\"Name\", COUNT(\"InvoiceLine\".\"TrackId\") AS \"PurchaseCount\" FROM \"Genre\" JOIN \"Track\" ON \"Genre\".\"GenreId\" = \"Track\".\"GenreId\" JOIN \"InvoiceLine\" ON \"Track\".\"TrackId\" = \"InvoiceLine\".\"TrackId\" JOIN \"Invoice\" ON \"InvoiceLine\".\"InvoiceId\" = \"Invoice\".\"InvoiceId\" WHERE \"Invoice\".\"BillingCountry\" = 'Brazil' GROUP BY \"Genre\".\"Name\" ORDER BY \"PurchaseCount\" DESC LIMIT 1;"
+    },
+    {
+        "question": "Find tracks that are longer than 5 minutes.",
+        "query": "SELECT \"Name\", \"Milliseconds\" FROM \"Track\" WHERE \"Milliseconds\" > 300000;"
+    },
+    {
+        "question": "List all customers who live in Canada or UK.",
+        "query": "SELECT \"FirstName\", \"LastName\", \"Country\" FROM \"Customer\" WHERE \"Country\" IN ('Canada', 'United Kingdom');"
+    },
+    {
+        "question": "How many tracks are in each playlist?",
+        "query": "SELECT \"Playlist\".\"Name\", COUNT(\"PlaylistTrack\".\"TrackId\") FROM \"Playlist\" JOIN \"PlaylistTrack\" ON \"Playlist\".\"PlaylistId\" = \"PlaylistTrack\".\"PlaylistId\" GROUP BY \"Playlist\".\"Name\";"
+    },
+    {
+        "question": "What is the average invoice total?",
+        "query": "SELECT AVG(\"Total\") FROM \"Invoice\";"
+    },
+    {
+        "question": "Show employees who report to Andrew Adams.",
+        "query": "SELECT e1.\"FirstName\", e1.\"LastName\" FROM \"Employee\" e1 JOIN \"Employee\" e2 ON e1.\"ReportsTo\" = e2.\"EmployeeId\" WHERE e2.\"FirstName\" = 'Andrew' AND e2.\"LastName\" = 'Adams';"
+    },
+    {
+        "question": "Which artists have more than 10 albums?",
+        "query": "SELECT \"Artist\".\"Name\", COUNT(\"Album\".\"AlbumId\") AS \"AlbumCount\" FROM \"Artist\" JOIN \"Album\" ON \"Artist\".\"ArtistId\" = \"Album\".\"ArtistId\" GROUP BY \"Artist\".\"Name\" HAVING COUNT(\"Album\".\"AlbumId\") > 10;"
+    },
+    {
+        "question": "Find the names of all playlists that contain the track 'Black Dog'.",
+        "query": "SELECT \"Playlist\".\"Name\" FROM \"Playlist\" JOIN \"PlaylistTrack\" ON \"Playlist\".\"PlaylistId\" = \"PlaylistTrack\".\"PlaylistId\" JOIN \"Track\" ON \"PlaylistTrack\".\"TrackId\" = \"Track\".\"TrackId\" WHERE \"Track\".\"Name\" = 'Black Dog';"
+    },
+    {
+        "question": "What is the total revenue for the year 2011?",
+        "query": "SELECT SUM(\"Total\") FROM \"Invoice\" WHERE \"InvoiceDate\" >= '2011-01-01' AND \"InvoiceDate\" <= '2011-12-31';"
+    },
+    {
+        "question": "List all tracks in the 'Jazz' genre that are in the 'Audio ad' media type.",
+        "query": "SELECT \"Track\".\"Name\" FROM \"Track\" JOIN \"Genre\" ON \"Track\".\"GenreId\" = \"Genre\".\"GenreId\" JOIN \"MediaType\" ON \"Track\".\"MediaTypeId\" = \"MediaType\".\"MediaTypeId\" WHERE \"Genre\".\"Name\" = 'Jazz' AND \"MediaType\".\"Name\" = 'Audio ad';"
+    },
+    {
+        "question": "Which country has the most customers?",
+        "query": "SELECT \"Country\", COUNT(\"CustomerId\") AS \"CustomerCount\" FROM \"Customer\" GROUP BY \"Country\" ORDER BY \"CustomerCount\" DESC LIMIT 1;"
+    },
+    {
+        "question": "Show the total quantity of the track 'The Trooper' sold.",
+        "query": "SELECT SUM(\"Quantity\") FROM \"InvoiceLine\" JOIN \"Track\" ON \"InvoiceLine\".\"TrackId\" = \"Track\".\"TrackId\" WHERE \"Track\".\"Name\" = 'The Trooper';"
+    },
+    {
+        "question": "List all employees who were hired in 2002.",
+        "query": "SELECT \"FirstName\", \"LastName\" FROM \"Employee\" WHERE \"HireDate\" >= '2002-01-01' AND \"HireDate\" <= '2002-12-31';"
+    },
+    {
+        "question": "What is the most expensive track?",
+        "query": "SELECT \"Name\", \"UnitPrice\" FROM \"Track\" ORDER BY \"UnitPrice\" DESC LIMIT 1;"
+    },
+    {
+        "question": "How many tracks were written by 'Steve Harris'?",
+        "query": "SELECT COUNT(*) FROM \"Track\" WHERE \"Composer\" LIKE '%Steve Harris%';"
+    },
+    {
+        "question": "List albums that have no tracks.",
+        "query": "SELECT \"Title\" FROM \"Album\" LEFT JOIN \"Track\" ON \"Album\".\"AlbumId\" = \"Track\".\"AlbumId\" WHERE \"Track\".\"TrackId\" IS NULL;"
+    },
+    {
+        "question": "Who is the manager of each employee?",
+        "query": "SELECT e1.\"FirstName\" AS \"Employee\", e2.\"FirstName\" AS \"Manager\" FROM \"Employee\" e1 LEFT JOIN \"Employee\" e2 ON e1.\"ReportsTo\" = e2.\"EmployeeId\";"
+    },
+    {
+        "question": "Find customers who haven't placed any orders.",
+        "query": "SELECT \"FirstName\", \"LastName\" FROM \"Customer\" LEFT JOIN \"Invoice\" ON \"Customer\".\"CustomerId\" = \"Invoice\".\"CustomerId\" WHERE \"Invoice\".\"InvoiceId\" IS NULL;"
+    },
+    {
+        "question": "How many customers in USA?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'USA';"
+    },
+    {
+        "question": "How many customers in United States?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'USA';"
+    },
+    {
+        "question": "How many customers in America?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'USA';"
+    },
+    {
+        "question": "How many customers in US?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'USA';"
+    },
+    {
+        "question": "How many customers in united states?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'USA';"
+    },
+    {
+        "question": "How many customers in unites states?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'USA';"
+    },
+    {
+        "question": "Number of customers in United Kingdom",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'United Kingdom';"
+    },
+    {
+        "question": "How many customers in UK?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'United Kingdom';"
+    },
+    {
+        "question": "Count customers in Britain",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'United Kingdom';"
+    },
+    {
+        "question": "How many customers in Czech Republic?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Czech Republic';"
+    },
+    {
+        "question": "How many customers in Czechia?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Czech Republic';"
+    },
+    {
+        "question": "List all customers from Canada",
+        "sql": "SELECT * FROM \"Customer\" WHERE \"Country\" = 'Canada';"
+    },
+    {
+        "question": "How many customers from Germany?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Germany';"
+    },
+    {
+        "question": "Total revenue from USA customers",
+        "sql": "SELECT SUM(i.\"Total\") FROM \"Invoice\" i JOIN \"Customer\" c ON i.\"CustomerId\" = c.\"CustomerId\" WHERE c.\"Country\" = 'USA';"
+    },
+    {
+        "question": "Total sales in United States",
+        "sql": "SELECT SUM(i.\"Total\") FROM \"Invoice\" i JOIN \"Customer\" c ON i.\"CustomerId\" = c.\"CustomerId\" WHERE c.\"Country\" = 'USA';"
+    },
+    {
+        "question": "Revenue from UK customers",
+        "sql": "SELECT SUM(i.\"Total\") FROM \"Invoice\" i JOIN \"Customer\" c ON i.\"CustomerId\" = c.\"CustomerId\" WHERE c.\"Country\" = 'United Kingdom';"
+    },
+    {
+        "question": "How many invoices for USA?",
+        "sql": "SELECT COUNT(*) FROM \"Invoice\" WHERE \"BillingCountry\" = 'USA';"
+    },
+    {
+        "question": "Invoices billed to United Kingdom",
+        "sql": "SELECT COUNT(*) FROM \"Invoice\" WHERE \"BillingCountry\" = 'United Kingdom';"
+    },
+    {
+        "question": "Total amount of sales in America",
+        "sql": "SELECT SUM(\"Total\") FROM \"Invoice\" WHERE \"BillingCountry\" = 'USA';"
+    },
+    {
+        "question": "What is the total revenue from Brazil?",
+        "sql": "SELECT SUM(i.\"Total\") FROM \"Invoice\" i JOIN \"Customer\" c ON i.\"CustomerId\" = c.\"CustomerId\" WHERE c.\"Country\" = 'Brazil';"
+    },
+    {
+        "question": "How many rock tracks?",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Rock';"
+    },
+    {
+        "question": "Number of Metal songs",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Metal';"
+    },
+    {
+        "question": "How many R&B or Soul tracks?",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'R&B/Soul';"
+    },
+    {
+        "question": "Count of Hip Hop Rap songs",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Hip Hop/Rap';"
+    },
+    {
+        "question": "How many Rock and Roll tracks?",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Rock And Roll';"
+    },
+    {
+        "question": "Tracks in Alternative Punk genre",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Alternative & Punk';"
+    },
+    {
+        "question": "Electronica Dance songs count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Electronica/Dance';"
+    },
+    {
+        "question": "Science Fiction genre tracks",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Science Fiction';"
+    },
+    {
+        "question": "Sci Fi Fantasy tracks count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Sci Fi & Fantasy';"
+    },
+    {
+        "question": "How many Jazz tracks?",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Jazz';"
+    },
+    {
+        "question": "Blues songs count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Blues';"
+    },
+    {
+        "question": "How many Classical tracks?",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Classical';"
+    },
+    {
+        "question": "How many albums does AC/DC have?",
+        "sql": "SELECT COUNT(*) FROM \"Album\" a JOIN \"Artist\" ar ON a.\"ArtistId\" = ar.\"ArtistId\" WHERE ar.\"Name\" = 'AC/DC';"
+    },
+    {
+        "question": "List all albums by AC/DC",
+        "sql": "SELECT a.\"Title\" FROM \"Album\" a JOIN \"Artist\" ar ON a.\"ArtistId\" = ar.\"ArtistId\" WHERE ar.\"Name\" = 'AC/DC';"
+    },
+    {
+        "question": "How many tracks per genre?",
+        "sql": "SELECT g.\"Name\", COUNT(t.\"TrackId\") FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" GROUP BY g.\"Name\" ORDER BY COUNT(t.\"TrackId\") DESC;"
+    },
+    {
+        "question": "Top 5 genres by number of tracks",
+        "sql": "SELECT g.\"Name\", COUNT(t.\"TrackId\") as cnt FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" GROUP BY g.\"Name\" ORDER BY cnt DESC LIMIT 5;"
+    },
+    {
+        "question": "How many employees?",
+        "sql": "SELECT COUNT(*) FROM \"Employee\";"
+    },
+    {
+        "question": "List all employee names",
+        "sql": "SELECT \"FirstName\", \"LastName\", \"Title\" FROM \"Employee\";"
+    },
+    {
+        "question": "Total number of invoices",
+        "sql": "SELECT COUNT(*) FROM \"Invoice\";"
+    },
+    {
+        "question": "What is the total revenue?",
+        "sql": "SELECT SUM(\"Total\") FROM \"Invoice\";"
+    },
+    {
+        "question": "Average invoice total",
+        "sql": "SELECT AVG(\"Total\") FROM \"Invoice\";"
+    },
+    {
+        "question": "Revenue by country",
+        "sql": "SELECT c.\"Country\", SUM(i.\"Total\") as total FROM \"Invoice\" i JOIN \"Customer\" c ON i.\"CustomerId\" = c.\"CustomerId\" GROUP BY c.\"Country\" ORDER BY total DESC;"
+    },
+    {
+        "question": "Top 10 customers by total spending",
+        "sql": "SELECT c.\"FirstName\", c.\"LastName\", SUM(i.\"Total\") as total FROM \"Invoice\" i JOIN \"Customer\" c ON i.\"CustomerId\" = c.\"CustomerId\" GROUP BY c.\"CustomerId\" ORDER BY total DESC LIMIT 10;"
+    },
+    {
+        "question": "How many playlists?",
+        "sql": "SELECT COUNT(*) FROM \"Playlist\";"
+    },
+    {
+        "question": "How many tracks in total?",
+        "sql": "SELECT COUNT(*) FROM \"Track\";"
+    },
+    {
+        "question": "How many albums?",
+        "sql": "SELECT COUNT(*) FROM \"Album\";"
+    },
+    {
+        "question": "How many artists?",
+        "sql": "SELECT COUNT(*) FROM \"Artist\";"
+    },
+    {
+        "question": "Top 5 artists by number of albums",
+        "sql": "SELECT ar.\"Name\", COUNT(a.\"AlbumId\") as cnt FROM \"Album\" a JOIN \"Artist\" ar ON a.\"ArtistId\" = ar.\"ArtistId\" GROUP BY ar.\"ArtistId\" ORDER BY cnt DESC LIMIT 5;"
+    },
+    {
+        "question": "Tracks longer than 5 minutes",
+        "sql": "SELECT COUNT(*) FROM \"Track\" WHERE \"Milliseconds\" > 300000;"
+    },
+    {
+        "question": "Average track length in minutes",
+        "sql": "SELECT AVG(\"Milliseconds\")/60000.0 FROM \"Track\";"
+    },
+    {
+        "question": "Invoices from 2009",
+        "sql": "SELECT COUNT(*) FROM \"Invoice\" WHERE EXTRACT(YEAR FROM \"InvoiceDate\") = 2009;"
+    },
+    {
+        "question": "Total sales in 2010",
+        "sql": "SELECT SUM(\"Total\") FROM \"Invoice\" WHERE EXTRACT(YEAR FROM \"InvoiceDate\") = 2010;"
+    },
+    {
+        "question": "Revenue per year",
+        "sql": "SELECT EXTRACT(YEAR FROM \"InvoiceDate\") as year, SUM(\"Total\") as total FROM \"Invoice\" GROUP BY EXTRACT(YEAR FROM \"InvoiceDate\") ORDER BY year;"
+    },
+    {
+        "question": "Tracks in the Music playlist",
+        "sql": "SELECT COUNT(*) FROM \"PlaylistTrack\" pt JOIN \"Playlist\" p ON pt.\"PlaylistId\" = p.\"PlaylistId\" WHERE p.\"Name\" = 'Music';"
+    },
+    {
+        "question": "Customers in Netherlands",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Netherlands';"
+    },
+    {
+        "question": "How many customers in Holland?",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Netherlands';"
+    },
+    {
+        "question": "Customers from France",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'France';"
+    },
+    {
+        "question": "Invoices from customers in India",
+        "sql": "SELECT COUNT(*) FROM \"Invoice\" i JOIN \"Customer\" c ON i.\"CustomerId\" = c.\"CustomerId\" WHERE c.\"Country\" = 'India';"
+    },
+    {
+        "question": "Media types available",
+        "sql": "SELECT \"Name\" FROM \"MediaType\";"
+    },
+    {
+        "question": "How many MPEG audio tracks?",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"MediaType\" m ON t.\"MediaTypeId\" = m.\"MediaTypeId\" WHERE m.\"Name\" = 'MPEG audio file';"
+    },
+    {
+        "question": "Protected AAC audio file tracks",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"MediaType\" m ON t.\"MediaTypeId\" = m.\"MediaTypeId\" WHERE m.\"Name\" = 'Protected AAC audio file';"
+    },
+    {
+        "question": "Purchased AAC audio file count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"MediaType\" m ON t.\"MediaTypeId\" = m.\"MediaTypeId\" WHERE m.\"Name\" = 'Purchased AAC audio file';"
+    },
+    {
+        "question": "How many AAC audio file tracks?",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"MediaType\" m ON t.\"MediaTypeId\" = m.\"MediaTypeId\" WHERE m.\"Name\" = 'AAC audio file';"
+    },
+    {
+        "question": "Protected MPEG-4 video tracks",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"MediaType\" m ON t.\"MediaTypeId\" = m.\"MediaTypeId\" WHERE m.\"Name\" = 'Protected MPEG-4 video file';"
+    },
+    {
+        "question": "Top 10 best selling tracks",
+        "sql": "SELECT t.\"Name\", SUM(il.\"Quantity\") as sold FROM \"InvoiceLine\" il JOIN \"Track\" t ON il.\"TrackId\" = t.\"TrackId\" GROUP BY t.\"TrackId\" ORDER BY sold DESC LIMIT 10;"
+    },
+    {
+        "question": "Most popular genre by sales",
+        "sql": "SELECT g.\"Name\", SUM(il.\"Quantity\") as sold FROM \"InvoiceLine\" il JOIN \"Track\" t ON il.\"TrackId\" = t.\"TrackId\" JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" GROUP BY g.\"GenreId\" ORDER BY sold DESC LIMIT 1;"
+    },
+    {
+        "question": "Bossa Nova tracks count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Bossa Nova';"
+    },
+    {
+        "question": "Latin genre songs",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Latin';"
+    },
+    {
+        "question": "Reggae tracks",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Reggae';"
+    },
+    {
+        "question": "Pop music track count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Pop';"
+    },
+    {
+        "question": "Soundtrack genre count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Soundtrack';"
+    },
+    {
+        "question": "Easy Listening tracks",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Easy Listening';"
+    },
+    {
+        "question": "Heavy Metal songs",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Heavy Metal';"
+    },
+    {
+        "question": "World music tracks",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'World';"
+    },
+    {
+        "question": "Alternative genre (not Alternative Punk)",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Alternative';"
+    },
+    {
+        "question": "Opera tracks count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Opera';"
+    },
+    {
+        "question": "Drama genre songs",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Drama';"
+    },
+    {
+        "question": "Comedy tracks",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'Comedy';"
+    },
+    {
+        "question": "TV Shows genre count",
+        "sql": "SELECT COUNT(*) FROM \"Track\" t JOIN \"Genre\" g ON t.\"GenreId\" = g.\"GenreId\" WHERE g.\"Name\" = 'TV Shows';"
+    },
+    {
+        "question": "Customers in Australia",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Australia';"
+    },
+    {
+        "question": "Customers from Argentina",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Argentina';"
+    },
+    {
+        "question": "Customers in Chile",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Chile';"
+    },
+    {
+        "question": "Customers in Portugal",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Portugal';"
+    },
+    {
+        "question": "Customers from Ireland",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Ireland';"
+    },
+    {
+        "question": "Customers in Spain",
+        "sql": "SELECT COUNT(*) FROM \"Customer\" WHERE \"Country\" = 'Spain';"
+    },
+    {
+        "question": "Number of invoice lines",
+        "sql": "SELECT COUNT(*) FROM \"InvoiceLine\";"
+    },
+    {
+        "question": "Albums by artist Iron Maiden",
+        "sql": "SELECT a.\"Title\" FROM \"Album\" a JOIN \"Artist\" ar ON a.\"ArtistId\" = ar.\"ArtistId\" WHERE ar.\"Name\" = 'Iron Maiden';"
+    },
+    {
+        "question": "Total invoice lines quantity",
+        "sql": "SELECT SUM(\"Quantity\") FROM \"InvoiceLine\";"
+    },
+    {
+        "naturalQuestion": "How many customers are in the USA?",
+        "sqlQuery": "SELECT COUNT(*) AS TotalCustomers FROM Customers WHERE Country = 'USA';"
+    },
+    {
+        "naturalQuestion": "List all customers from Canada ordered by last name",
+        "sqlQuery": "SELECT FirstName, LastName, City FROM Customers WHERE Country = 'Canada' ORDER BY LastName ASC;"
+    },
+    {
+        "naturalQuestion": "Get total invoices and total sales amount per customer",
+        "sqlQuery": "SELECT c.CustomerId, c.FirstName, c.LastName, COUNT(i.InvoiceId) AS TotalInvoices, SUM(i.Total) AS TotalSpent FROM Customers c LEFT JOIN Invoices i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId, c.FirstName, c.LastName;"
+    },
+    {
+        "naturalQuestion": "Find the top 5 customers by total spending",
+        "sqlQuery": "SELECT c.CustomerId, c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent FROM Customers c JOIN Invoices i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId, c.FirstName, c.LastName ORDER BY TotalSpent DESC LIMIT 5;"
+    },
+    {
+        "naturalQuestion": "Count how many tracks exist in each genre",
+        "sqlQuery": "SELECT g.Name AS Genre, COUNT(t.TrackId) AS TrackCount FROM Genres g LEFT JOIN Tracks t ON g.GenreId = t.GenreId GROUP BY g.Name ORDER BY TrackCount DESC;"
+    },
+    {
+        "naturalQuestion": "Get album titles with their artist names",
+        "sqlQuery": "SELECT al.Title AS AlbumTitle, ar.Name AS ArtistName FROM Albums al JOIN Artists ar ON al.ArtistId = ar.ArtistId ORDER BY ar.Name;"
+    },
+    {
+        "naturalQuestion": "Find employees who report to the General Manager",
+        "sqlQuery": "SELECT e.EmployeeId, e.FirstName, e.LastName FROM Employees e WHERE e.ReportsTo = (SELECT EmployeeId FROM Employees WHERE Title = 'General Manager');"
+    },
+    {
+        "naturalQuestion": "Which country generated the highest revenue?",
+        "sqlQuery": "SELECT BillingCountry, SUM(Total) AS Revenue FROM Invoices GROUP BY BillingCountry ORDER BY Revenue DESC LIMIT 1;"
+    },
+    {
+        "naturalQuestion": "List customers who never made a purchase",
+        "sqlQuery": "SELECT c.CustomerId, c.FirstName, c.LastName FROM Customers c LEFT JOIN Invoices i ON c.CustomerId = i.CustomerId WHERE i.InvoiceId IS NULL;"
+    },
+    {
+        "naturalQuestion": "Get the most purchased track",
+        "sqlQuery": "SELECT t.Name, SUM(il.Quantity) AS TotalPurchased FROM InvoiceLines il JOIN Tracks t ON il.TrackId = t.TrackId GROUP BY t.Name ORDER BY TotalPurchased DESC LIMIT 1;"
+    },
+    {
+        "naturalQuestion": "Find total sales per employee (support reps)",
+        "sqlQuery": "SELECT e.EmployeeId, e.FirstName, e.LastName, SUM(i.Total) AS TotalSales FROM Employees e JOIN Customers c ON e.EmployeeId = c.SupportRepId JOIN Invoices i ON c.CustomerId = i.CustomerId GROUP BY e.EmployeeId, e.FirstName, e.LastName ORDER BY TotalSales DESC;"
+    },
+    {
+        "naturalQuestion": "Get monthly revenue for 2012",
+        "sqlQuery": "SELECT STRFTIME('%Y-%m', InvoiceDate) AS Month, SUM(Total) AS Revenue FROM Invoices WHERE STRFTIME('%Y', InvoiceDate) = '2012' GROUP BY Month ORDER BY Month;"
+    },
+    {
+        "naturalQuestion": "Find the longest track in each album",
+        "sqlQuery": "SELECT al.Title AS AlbumTitle, t.Name AS TrackName, MAX(t.Milliseconds) AS Duration FROM Tracks t JOIN Albums al ON t.AlbumId = al.AlbumId GROUP BY al.Title;"
+    },
+    {
+        "naturalQuestion": "Which customers spent more than the average customer spending?",
+        "sqlQuery": "SELECT c.CustomerId, c.FirstName, c.LastName, SUM(i.Total) AS TotalSpent FROM Customers c JOIN Invoices i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId HAVING SUM(i.Total) > (SELECT AVG(CustomerTotal) FROM (SELECT SUM(Total) AS CustomerTotal FROM Invoices GROUP BY CustomerId));"
+    },
+    {
+        "naturalQuestion": "Rank customers by spending within each country",
+        "sqlQuery": "SELECT BillingCountry, CustomerId, TotalSpent, RANK() OVER (PARTITION BY BillingCountry ORDER BY TotalSpent DESC) AS CountryRank FROM (SELECT c.CustomerId, i.BillingCountry, SUM(i.Total) AS TotalSpent FROM Customers c JOIN Invoices i ON c.CustomerId = i.CustomerId GROUP BY c.CustomerId, i.BillingCountry);"
+    },
+    {
+        "naturalQuestion": "List all employees with the names of the managers they report to",
+        "sqlQuery": "SELECT e.EmployeeId, e.FirstName || ' ' || e.LastName AS EmployeeName, m.FirstName || ' ' || m.LastName AS ManagerName FROM Employees e LEFT JOIN Employees m ON e.ReportsTo = m.EmployeeId ORDER BY ManagerName;"
+    },
+    {
+        "naturalQuestion": "Find employees who do not report to anyone",
+        "sqlQuery": "SELECT EmployeeId, FirstName, LastName, Title FROM Employees WHERE ReportsTo IS NULL;"
+    },
+    {
+        "naturalQuestion": "Get the direct subordinates of the General Manager",
+        "sqlQuery": "SELECT e.EmployeeId, e.FirstName, e.LastName FROM Employees e WHERE e.ReportsTo = (SELECT EmployeeId FROM Employees WHERE Title = 'General Manager');"
+    },
+    {
+        "naturalQuestion": "List employees along with their manager and their manager’s manager",
+        "sqlQuery": "SELECT e.FirstName || ' ' || e.LastName AS EmployeeName, m.FirstName || ' ' || m.LastName AS ManagerName, mm.FirstName || ' ' || mm.LastName AS SeniorManagerName FROM Employees e LEFT JOIN Employees m ON e.ReportsTo = m.EmployeeId LEFT JOIN Employees mm ON m.ReportsTo = mm.EmployeeId;"
+    },
+    {
+        "naturalQuestion": "Find the hierarchy depth for each employee (levels from top manager)",
+        "sqlQuery": "WITH RECURSIVE EmployeeHierarchy AS ( SELECT EmployeeId, FirstName, LastName, ReportsTo, 0 AS Level FROM Employees WHERE ReportsTo IS NULL UNION ALL SELECT e.EmployeeId, e.FirstName, e.LastName, e.ReportsTo, eh.Level + 1 FROM Employees e JOIN EmployeeHierarchy eh ON e.ReportsTo = eh.EmployeeId ) SELECT EmployeeId, FirstName, LastName, Level FROM EmployeeHierarchy ORDER BY Level, EmployeeId;"
+    },
+    {
+        "naturalQuestion": "Count how many employees report under each manager",
+        "sqlQuery": "SELECT m.EmployeeId, m.FirstName || ' ' || m.LastName AS ManagerName, COUNT(e.EmployeeId) AS DirectReports FROM Employees m LEFT JOIN Employees e ON e.ReportsTo = m.EmployeeId GROUP BY m.EmployeeId ORDER BY DirectReports DESC;"
+    },
+    {
+        "naturalQuestion": "Find managers who have more than two direct reports",
+        "sqlQuery": "SELECT m.EmployeeId, m.FirstName, m.LastName, COUNT(e.EmployeeId) AS DirectReports FROM Employees m JOIN Employees e ON e.ReportsTo = m.EmployeeId GROUP BY m.EmployeeId HAVING COUNT(e.EmployeeId) > 2;"
+    },
+    {
+        "naturalQuestion": "List the full reporting chain for a specific employee (e.g., EmployeeId = 5)",
+        "sqlQuery": "WITH RECURSIVE ReportingChain AS ( SELECT EmployeeId, FirstName, LastName, ReportsTo FROM Employees WHERE EmployeeId = 5 UNION ALL SELECT e.EmployeeId, e.FirstName, e.LastName, e.ReportsTo FROM Employees e JOIN ReportingChain rc ON rc.ReportsTo = e.EmployeeId ) SELECT * FROM ReportingChain;"
+    },
+    {
+        "naturalQuestion": "Find all employees under the General Manager (all hierarchy levels)",
+        "sqlQuery": "WITH RECURSIVE OrgTree AS ( SELECT EmployeeId, FirstName, LastName, ReportsTo FROM Employees WHERE Title = 'General Manager' UNION ALL SELECT e.EmployeeId, e.FirstName, e.LastName, e.ReportsTo FROM Employees e JOIN OrgTree ot ON e.ReportsTo = ot.EmployeeId ) SELECT * FROM OrgTree WHERE EmployeeId != (SELECT EmployeeId FROM Employees WHERE Title = 'General Manager');"
+    },
+    {
+        "naturalQuestion": "Calculate total sales generated by each manager’s entire team",
+        "sqlQuery": "WITH RECURSIVE TeamHierarchy AS ( SELECT EmployeeId, ReportsTo FROM Employees UNION ALL SELECT e.EmployeeId, th.ReportsTo FROM Employees e JOIN TeamHierarchy th ON e.ReportsTo = th.EmployeeId ), TeamSales AS ( SELECT th.ReportsTo AS ManagerId, SUM(i.Total) AS TeamRevenue FROM TeamHierarchy th JOIN Customers c ON th.EmployeeId = c.SupportRepId JOIN Invoices i ON c.CustomerId = i.CustomerId GROUP BY th.ReportsTo ) SELECT e.EmployeeId, e.FirstName, e.LastName, ts.TeamRevenue FROM Employees e LEFT JOIN TeamSales ts ON e.EmployeeId = ts.ManagerId ORDER BY ts.TeamRevenue DESC;"
+    }
+]
